@@ -82,9 +82,15 @@ body {
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   backdrop-filter: blur(8px);
+}
+
+.showcase-logo svg {
+  display: block;
 }
 
 .showcase-name {
@@ -118,8 +124,8 @@ body {
 
 .showcase-features li {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: center;
+  gap: 14px;
 }
 
 .showcase-features li strong {
@@ -129,23 +135,28 @@ body {
   margin-bottom: 2px;
 }
 
-.showcase-features li span {
+.showcase-features li > div span {
   display: block;
   font-size: 12.5px;
   color: #e0f2fe;
   line-height: 1.4;
 }
 
-.feature-icon {
-  width: 32px;
-  height: 32px;
+.showcase-features .feature-icon {
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  margin-top: 2px;
+  color: #ffffff;
+}
+
+.showcase-features .feature-icon svg {
+  display: block;
 }
 
 .showcase-foot {
@@ -206,8 +217,9 @@ body {
   border-radius: 12px;
   background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 60%, #0369a1 100%);
   color: #ffffff;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
 }
