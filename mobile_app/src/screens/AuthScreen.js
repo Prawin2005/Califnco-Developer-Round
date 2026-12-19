@@ -1,6 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  BackHandler,
   StyleSheet,
   Text,
   TextInput,
@@ -81,6 +82,30 @@ export function AuthScreen() {
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
   const confirmPasswordRef = useRef(null);
+
+  function goBackToSignIn() {
+    setIsSignUp(false);
+    setResetMode(false);
+    setError(null);
+    setResetNotice(null);
+  }
+
+  useEffect(() => {
+    if (
+      (!isSignUp && !resetMode) ||
+      typeof BackHandler?.addEventListener !== 'function'
+    ) {
+      return undefined;
+    }
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (submitting) {
+        return true;
+      }
+      goBackToSignIn();
+      return true;
+    });
+    return () => sub?.remove?.();
+  }, [isSignUp, resetMode, submitting]);
 
   function recordFieldY(key) {
     return (e) => {
@@ -182,6 +207,26 @@ export function AuthScreen() {
             { backgroundColor: colors.card, borderColor: colors.border },
           ]}
         >
+          {(isSignUp || resetMode) && (
+            <TouchableOpacity
+              disabled={submitting}
+              onPress={goBackToSignIn}
+              accessibilityRole="button"
+              accessibilityLabel="Back to Sign In"
+              style={[
+                styles.topBackBtn,
+                {
+                  backgroundColor: colors.surfaceMuted,
+                  borderColor: colors.inputBorder,
+                },
+              ]}
+            >
+              <Text style={[styles.topBackText, { color: colors.primary }]}>
+                ← Back to Sign In
+              </Text>
+            </TouchableOpacity>
+          )}
+
           {resetMode ? (
             <View style={styles.resetHeader}>
               <Text style={[styles.resetTitle, { color: colors.text }]}>
@@ -563,11 +608,7 @@ export function AuthScreen() {
           {resetMode ? (
             <TouchableOpacity
               disabled={submitting}
-              onPress={() => {
-                setResetMode(false);
-                setError(null);
-                setResetNotice(null);
-              }}
+              onPress={goBackToSignIn}
               style={styles.footerLinkWrap}
             >
               <Text style={[styles.linkText, { color: colors.primary }]}>
@@ -579,11 +620,7 @@ export function AuthScreen() {
               <View style={styles.footerRow}>
                 <TouchableOpacity
                   disabled={submitting}
-                  onPress={() => {
-                    setIsSignUp(false);
-                    setError(null);
-                    setResetNotice(null);
-                  }}
+                  onPress={goBackToSignIn}
                 >
                   <Text style={[styles.linkText, { color: colors.primary }]}>
                     Already have an account? Sign In
@@ -700,6 +737,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   submitText: { color: '#FFFFFF', fontWeight: '700', fontSize: 15 },
+  topBackBtn: {
+    alignSelf: 'flex-start',
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    marginBottom: 12,
+  },
+  topBackText: { fontSize: 12.5, fontWeight: '700' },
   resetHeader: { marginBottom: 8 },
   resetTitle: { fontSize: 19, fontWeight: '800' },
   labelRow: {
