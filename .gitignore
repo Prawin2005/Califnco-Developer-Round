@@ -1,0 +1,47 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!.env.json.example
+*.env
+*.local
+
+# Firebase / Google Cloud secrets & local config
+**/firebase-adminsdk*.json
+**/*service-account*.json
+**/serviceAccountKey.json
+.firebaserc
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/
+
+# Mobile app (React Native) local configuration, secrets & build outputs
+mobile_app/node_modules/
+mobile_app/android/app/google-services.json
+mobile_app/android/local.properties
+mobile_app/android/key.properties
+mobile_app/android/*.jks
+mobile_app/android/*.keystore
+mobile_app/android/.gradle/
+mobile_app/android/app/build/
+mobile_app/android/build/
+mobile_app/ios/Pods/
+mobile_app/.env.json
+mobile_app/src/config/localEnv.js
+
+# Flutter backup
+mobile_app_flutter_backup/
+
+# Node / React / Vite
+admin_panel/node_modules/
+admin_panel/dist/
+admin_panel/.vercel/
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
